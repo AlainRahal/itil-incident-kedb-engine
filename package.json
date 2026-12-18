@@ -1,0 +1,23 @@
+{
+  "name": "itil-incident-kedb-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency ITIL v4 Incident Priority Matrix, Known Error Database (KEDB) matcher, and Plain-Language Stakeholder Summary generator.",
+  "type": "module",
+  "main": "src/itil.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "itil",
+    "incident-management",
+    "kedb",
+    "troubleshooting",
+    "service-operations",
+    "stakeholder-communication"
+  ],
+  "author": "Alain Rahal",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
