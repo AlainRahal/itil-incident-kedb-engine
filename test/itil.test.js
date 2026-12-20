@@ -34,3 +34,14 @@ test('generateStakeholderUpdate produces both ITIL metadata and jargon-free plai
   assert.match(out.plainUpdate, /Resolved & Verified/);
   assert.match(out.plainUpdate, /What happened \(in plain language\):/);
 });
+
+
+test('classifyIncidentPriority covers all P1-P4 matrix boundaries and case normalization', () => {
+  assert.equal(classifyIncidentPriority({ impact: 'HIGH', urgency: 'HIGH' }).priority, 'P1');
+  assert.equal(classifyIncidentPriority({ impact: 'high', urgency: 'medium' }).priority, 'P2');
+  assert.equal(classifyIncidentPriority({ impact: 'medium', urgency: 'high' }).priority, 'P2');
+  assert.equal(classifyIncidentPriority({ impact: 'medium', urgency: 'medium' }).priority, 'P3');
+  assert.equal(classifyIncidentPriority({ impact: 'high', urgency: 'low' }).priority, 'P3');
+  assert.equal(classifyIncidentPriority({ impact: 'low', urgency: 'low' }).priority, 'P4');
+  assert.throws(() => classifyIncidentPriority({ impact: 'low', urgency: 'invalid' }), RangeError);
+});
