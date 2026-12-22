@@ -45,3 +45,19 @@ test('classifyIncidentPriority covers all P1-P4 matrix boundaries and case norma
   assert.equal(classifyIncidentPriority({ impact: 'low', urgency: 'low' }).priority, 'P4');
   assert.throws(() => classifyIncidentPriority({ impact: 'low', urgency: 'invalid' }), RangeError);
 });
+
+test('matchKnownError returns empty array and generateStakeholderUpdate falls back cleanly on zero match', () => {
+  const matches = matchKnownError('unrelated coffee machine firmware beep');
+  assert.deepEqual(matches, []);
+
+  const out = generateStakeholderUpdate({
+    title: 'Unknown Peripheral Issue',
+    impact: 'low',
+    urgency: 'medium',
+    symptom: 'unrelated coffee machine firmware beep',
+    verifiedFix: false
+  });
+  assert.equal(out.itil.matchedKedbId, null);
+  assert.equal(typeof out.plainUpdate, 'string');
+  assert.ok(out.plainUpdate.length > 0);
+});
